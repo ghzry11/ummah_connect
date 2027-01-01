@@ -53,6 +53,56 @@
   </tr>
 </table>
 
+## 8. Architecture and Technical Design
+
+### Widget structure
+
+```mermaid
+flowchart TD
+  App[MyApp: MaterialApp.router] --> Login[LoginScreen]
+  App --> Register[RegisterScreen]
+  App --> List[EventListScreen]
+  List --> Card[Event cards]
+  List --> Detail[EventDetailScreen]
+  Detail --> Button[RsvpButton]
+  List --> Form[EventFormScreen]
+  Detail --> Form
+  List --> Mine[MyRsvpsScreen]
+  List --> News[AnnouncementsScreen]
+  List --> Profile[HomeScreen: profile]
+```
+
+### Layers
+
+```mermaid
+flowchart LR
+  UI[Screens and widgets] --> P[AppAuth provider]
+  UI --> S[Event, RSVP and Announcement services]
+  P --> A[Firebase Authentication]
+  P --> F[(Cloud Firestore)]
+  S --> F
+```
+
+### Folder structure
+
+```
+lib/
+  core/       router, theme
+  models/     event
+  providers/  app_auth
+  services/   event, rsvp, announcement
+  widgets/    rsvp_button
+  screens/    auth, events, organiser, rsvp, announcements, home
+```
+
+### State management
+- **Provider** (`AppAuth`, a `ChangeNotifier`) holds the login state, name and role.
+- **StreamBuilder** updates screens when Firestore data changes.
+- **setState** handles local state such as search text and loading buttons.
+
+### Navigation and packages
+- **go_router** with named routes. Logged-out users are redirected to login.
+- **Packages:** provider, go_router, firebase_core, firebase_auth, cloud_firestore, image_picker, intl.
 ## Getting Started
 
 This project is a starting point for a Flutter application.
