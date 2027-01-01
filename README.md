@@ -18,6 +18,67 @@
 # 5. Target Users:
   This app targets mosque's staffs and local community of the mosque for easier communication or feedback between each other.
 
+# 6. Features & Functionalities
+
+| Module | Features | Main UI components |
+|---|---|---|
+| Authentication | Register, log in, log out, member and organiser roles | Forms, validators, snack bars |
+| Events | Live list, search, details | GridView, cards, search field |
+| Organiser | Create, edit, delete, poster upload | Form, dropdown, date and time pickers |
+| RSVP | Join, cancel, capacity limit, My RSVPs | Buttons, ListView |
+| Announcements | Read, post, delete | Cards, dialog |
+
+# 7. UI Mock Up
+
+```
+[1 Login]            [2 Event list]       [3 Event details]
++----------------+   +----------------+   +----------------+
+| UmmahConnect   |   | Title   [icons]|   | <  Edit Delete |
+|    (logo)      |   | [Search      ] |   | [Poster]       |
+| [Email       ] |   | +------------+ |   | Event title    |
+| [Password    ] |   | |  Poster    | |   | Date and time  |
+| (  Log in    ) |   | | Title/date | |   | Venue          |
+| Create account |   | +------------+ |   | 1 of 100 taken |
++----------------+   |            (+) |   | (    RSVP    ) |
+                     +----------------+   +----------------+
+
+[4 Event form]       [5 My RSVPs]         [6 Announcements]
++----------------+   +----------------+   +----------------+
+| <  New event   |   | <  My RSVPs    |   | < Announcements|
+| [Title       ] |   | * Event, date  |   | +------------+ |
+| [Venue       ] |   | * Event, date  |   | | Title      | |
+| [Capacity    ] |   |                |   | | Message    | |
+| [Category   v] |   |                |   | +------------+ |
+| (Date) (Poster)|   |                |   |                |
+| (    Save    ) |   |                |   |            (+) |
++----------------+   +----------------+   +----------------+
+```
+
+# 8. Architecture and Technical Design
+```mermaid
+flowchart TD
+  UI[Screens and widgets] --> P[AppAuth provider]
+  UI --> S[Event, RSVP and Announcement services]
+  P --> A[Firebase Authentication]
+  P --> F[Cloud Firestore]
+  S --> F
+```
+
+```
+lib/
+  core/       router
+  models/     event
+  providers/  app_auth
+  services/   event, rsvp, announcement
+  widgets/    rsvp_button
+  screens/    auth, events, organiser, rsvp, announcements, home
+```
+
+- **State management:** Provider for login state and role, `StreamBuilder` for live Firestore data, `setState` for local screen state.
+- **Navigation:** `go_router` with named routes and a login redirect.
+- **Packages:** provider, go_router, firebase_core, firebase_auth, cloud_firestore, image_picker, intl.
+- **Media:** posters are compressed with `image_picker` and stored as bytes in Firestore.
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
