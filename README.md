@@ -31,27 +31,24 @@
 # 7. UI Mock Up
 
 ```
-[1 Login]            [2 Event list]       [3 Event details]
-+----------------+   +----------------+   +----------------+
-| UmmahConnect   |   | Title   [icons]|   | <  Edit Delete |
-|    (logo)      |   | [Search      ] |   | [Poster]       |
-| [Email       ] |   | +------------+ |   | Event title    |
-| [Password    ] |   | |  Poster    | |   | Date and time  |
-| (  Log in    ) |   | | Title/date | |   | Venue          |
-| Create account |   | +------------+ |   | 1 of 100 taken |
-+----------------+   |            (+) |   | (    RSVP    ) |
-                     +----------------+   +----------------+
+Login Screen
+<img width="512" height="1010" alt="Login Screen" src="https://github.com/user-attachments/assets/6fa213b8-a5fc-44bc-831c-1061f61547c3" />
 
-[4 Event form]       [5 My RSVPs]         [6 Announcements]
-+----------------+   +----------------+   +----------------+
-| <  New event   |   | <  My RSVPs    |   | < Announcements|
-| [Title       ] |   | * Event, date  |   | +------------+ |
-| [Venue       ] |   | * Event, date  |   | | Title      | |
-| [Capacity    ] |   |                |   | | Message    | |
-| [Category   v] |   |                |   | +------------+ |
-| (Date) (Poster)|   |                |   |                |
-| (    Save    ) |   |                |   |            (+) |
-+----------------+   +----------------+   +----------------+
+Event List
+<img width="513" height="1023" alt="Event list" src="https://github.com/user-attachments/assets/7fa6af61-80a4-4474-9fd0-1a94601c2bf0" />
+
+Event Details
+<img width="507" height="1015" alt="Event details" src="https://github.com/user-attachments/assets/c8d7f044-d53c-4e90-a0ac-a20ebcd2b94d" />
+
+Event Form
+<img width="511" height="1018" alt="Event form" src="https://github.com/user-attachments/assets/c9fff09a-fbe8-493c-9e26-8b038c12e37b" />
+
+My RSVPs
+<img width="510" height="1017" alt="My RSVPs" src="https://github.com/user-attachments/assets/7b081982-e2b7-4fb0-8ca8-fcbc5f9c7e27" />
+
+Announcements
+<img width="505" height="1016" alt="Announcements" src="https://github.com/user-attachments/assets/eb93241b-8bd3-4d3a-b14c-94d3ec07eb71" />
+
 ```
 
 # 8. Architecture and Technical Design
