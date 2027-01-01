@@ -103,6 +103,25 @@ lib/
 ### Navigation and packages
 - **go_router** with named routes. Logged-out users are redirected to login.
 - **Packages:** provider, go_router, firebase_core, firebase_auth, cloud_firestore, image_picker, intl.
+
+# 9. Data Model
+
+The Entity Relationship Diagram (ERD) illustrates the relationships between users, events, RSVPs and announcements.
+
+![Ummah Connect ERD](diagram/ummah_connect_erd.png)
+
+# 10. Flowchart / Sequence Diagram
+
+The following flowchart illustrates the main application flow, including user authentication, event browsing, event registration, RSVP management and announcement management.
+
+![Ummah Connect Flowchart](diagram/ummah_connect_flowchart.png)
+
+# 11. References
+
+Dart. (2026, August 24). *Dart documentation*. https://dart.dev/guides
+
+Flutter. (2026, November 17). *Flutter documentation*. https://docs.flutter.dev/
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
