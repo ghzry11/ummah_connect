@@ -28,53 +28,30 @@
 | RSVP | Join, cancel, capacity limit, My RSVPs | Buttons, ListView |
 | Announcements | Read, post, delete | Cards, dialog |
 
-# 7. UI Mock Up
+## 7. UI Mock-up
 
-```
-Login Screen
-<img width="512" height="1010" alt="Login Screen" src="https://github.com/user-attachments/assets/6fa213b8-a5fc-44bc-831c-1061f61547c3" />
-
-Event List
-<img width="513" height="1023" alt="Event list" src="https://github.com/user-attachments/assets/7fa6af61-80a4-4474-9fd0-1a94601c2bf0" />
-
-Event Details
-<img width="507" height="1015" alt="Event details" src="https://github.com/user-attachments/assets/c8d7f044-d53c-4e90-a0ac-a20ebcd2b94d" />
-
-Event Form
-<img width="511" height="1018" alt="Event form" src="https://github.com/user-attachments/assets/c9fff09a-fbe8-493c-9e26-8b038c12e37b" />
-
-My RSVPs
-<img width="510" height="1017" alt="My RSVPs" src="https://github.com/user-attachments/assets/7b081982-e2b7-4fb0-8ca8-fcbc5f9c7e27" />
-
-Announcements
-<img width="505" height="1016" alt="Announcements" src="https://github.com/user-attachments/assets/eb93241b-8bd3-4d3a-b14c-94d3ec07eb71" />
-
-```
-
-# 8. Architecture and Technical Design
-```mermaid
-flowchart TD
-  UI[Screens and widgets] --> P[AppAuth provider]
-  UI --> S[Event, RSVP and Announcement services]
-  P --> A[Firebase Authentication]
-  P --> F[Cloud Firestore]
-  S --> F
-```
-
-```
-lib/
-  core/       router
-  models/     event
-  providers/  app_auth
-  services/   event, rsvp, announcement
-  widgets/    rsvp_button
-  screens/    auth, events, organiser, rsvp, announcements, home
-```
-
-- **State management:** Provider for login state and role, `StreamBuilder` for live Firestore data, `setState` for local screen state.
-- **Navigation:** `go_router` with named routes and a login redirect.
-- **Packages:** provider, go_router, firebase_core, firebase_auth, cloud_firestore, image_picker, intl.
-- **Media:** posters are compressed with `image_picker` and stored as bytes in Firestore.
+<table>
+  <tr>
+    <th>Login</th>
+    <th>Event List</th>
+    <th>Event Details</th>
+  </tr>
+  <tr>
+    <td><img width="250" alt="Login screen" src="https://github.com/user-attachments/assets/6fa213b8-a5fc-44bc-831c-1061f61547c3" /></td>
+    <td><img width="250" alt="Event list" src="https://github.com/user-attachments/assets/7fa6af61-80a4-4474-9fd0-1a94601c2bf0" /></td>
+    <td><img width="250" alt="Event details" src="https://github.com/user-attachments/assets/c8d7f044-d53c-4e90-a0ac-a20ebcd2b94d" /></td>
+  </tr>
+  <tr>
+    <th>Event Form</th>
+    <th>My RSVPs</th>
+    <th>Announcements</th>
+  </tr>
+  <tr>
+    <td><img width="250" alt="Event form" src="https://github.com/user-attachments/assets/c9fff09a-fbe8-493c-9e26-8b038c12e37b" /></td>
+    <td><img width="250" alt="My RSVPs" src="https://github.com/user-attachments/assets/7b081982-e2b7-4fb0-8ca8-fcbc5f9c7e27" /></td>
+    <td><img width="250" alt="Announcements" src="https://github.com/user-attachments/assets/eb93241b-8bd3-4d3a-b14c-94d3ec07eb71" /></td>
+  </tr>
+</table>
 
 ## Getting Started
 
